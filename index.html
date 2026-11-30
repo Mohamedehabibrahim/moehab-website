@@ -30,6 +30,7 @@ snaptr('track','PAGE_VIEW');
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800;900&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 
+<script>(function(){try{var t=localStorage.getItem('theme');if(!t){t=window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark'}document.documentElement.setAttribute('data-theme',t)}catch(e){document.documentElement.setAttribute('data-theme','dark')}})();</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -44,7 +45,43 @@ snaptr('track','PAGE_VIEW');
   --dim:#475569;
   --border:rgba(139,92,246,0.15);
   --border2:rgba(139,92,246,0.3);
+  --nav-bg:rgba(10,15,30,0.9);
+  --nav-bg-scrolled:rgba(15,23,42,0.98);
+  --card:rgba(17,24,39,0.7);
+  --glass:rgba(255,255,255,0.03);
+  --glass2:rgba(255,255,255,0.04);
+  --accent-text:#A78BFA;
+  --grad-a:#A78BFA;--grad-b:#38BDF8;
+  --c-cyan:#38BDF8;--c-gold:#FCD34D;--c-green:#34D399;
 }
+[data-theme="light"]{
+  --ink:#F8FAFC;
+  --ink2:#FFFFFF;
+  --text:#0F172A;
+  --muted:#475569;
+  --dim:#94A3B8;
+  --border:rgba(109,40,217,0.14);
+  --border2:rgba(109,40,217,0.28);
+  --nav-bg:rgba(255,255,255,0.92);
+  --nav-bg-scrolled:rgba(255,255,255,0.98);
+  --card:rgba(255,255,255,0.9);
+  --glass:rgba(15,23,42,0.03);
+  --glass2:rgba(15,23,42,0.04);
+  --accent-text:#6D28D9;
+  --grad-a:#6D28D9;--grad-b:#0284C7;
+  --c-cyan:#0284C7;--c-gold:#B45309;--c-green:#047857;
+  color-scheme:light;
+}
+[data-theme="dark"]{color-scheme:dark}
+body,nav,.svc-card,.testi-card{transition:background-color .25s,color .25s,border-color .25s}
+.theme-toggle{background:var(--glass2);border:1px solid var(--border2);color:var(--text);width:38px;height:38px;border-radius:50%;cursor:pointer;font-size:1.05rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.theme-toggle:hover{border-color:var(--purple-light)}
+nav.scrolled{background:var(--nav-bg-scrolled);box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+[data-theme="light"] .hero-bg{background:radial-gradient(ellipse 60% 50% at 20% 40%, rgba(109,40,217,0.10) 0%, transparent 60%),radial-gradient(ellipse 50% 40% at 80% 60%, rgba(14,165,233,0.10) 0%, transparent 55%)}
+[data-theme="light"] .platform-tag.tiktok{color:#0F172A;border-color:rgba(15,23,42,0.2);background:rgba(15,23,42,0.05)}
+[data-theme="light"] .platform-tag.snap{color:#8A7A00;border-color:rgba(138,122,0,0.35);background:rgba(255,252,0,0.2)}
+[data-theme="light"] [style*="color:#94A3B8"]{color:var(--muted)!important}
+[data-theme="light"] [style*="color:var(--accent-text)"]{color:var(--accent-text)!important}
 
 html{scroll-behavior:smooth}
 body{background:var(--ink);color:var(--text);font-family:'Cairo',sans-serif;direction:rtl;overflow-x:hidden;line-height:1.6}
@@ -55,7 +92,7 @@ nav{
   height:64px;
   display:flex;align-items:center;justify-content:space-between;
   padding:0 2.5rem;
-  background:rgba(10,15,30,0.9);
+  background:var(--nav-bg);
   backdrop-filter:blur(24px);
   border-bottom:1px solid var(--border);
   transition:background 0.3s;
@@ -63,7 +100,7 @@ nav{
 .nav-logo{
   font-family:'Poppins',sans-serif;font-size:1.25rem;font-weight:900;
   letter-spacing:0.2em;
-  background:linear-gradient(135deg,#A78BFA,#38BDF8);
+  background:linear-gradient(135deg,var(--grad-a),var(--grad-b));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
 .nav-links{display:flex;align-items:center;gap:2rem;list-style:none}
@@ -115,7 +152,7 @@ nav{
   display:inline-flex;align-items:center;gap:0.5rem;
   background:rgba(109,40,217,0.12);
   border:1px solid rgba(109,40,217,0.3);
-  color:#A78BFA;
+  color:var(--accent-text);
   font-size:0.8rem;font-weight:700;
   padding:0.35rem 1rem;border-radius:4px;
   margin-bottom:1.5rem;
@@ -133,7 +170,7 @@ nav{
 .hero-title .line1{display:block;color:var(--text)}
 .hero-title .line2{
   display:block;
-  background:linear-gradient(135deg,#A78BFA 20%,#38BDF8 80%);
+  background:linear-gradient(135deg,var(--grad-a) 20%,var(--grad-b) 80%);
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
 }
 .hero-title .line3{display:block;color:var(--text)}
@@ -170,7 +207,7 @@ nav{
 
 /* Hero right — stats card */
 .hero-card{
-  background:rgba(17,24,39,0.7);
+  background:var(--card);
   border:1px solid var(--border2);
   border-radius:16px;
   padding:2rem;
@@ -186,7 +223,7 @@ nav{
   gap:1rem;margin-bottom:1rem;
 }
 .stat-item{
-  background:rgba(255,255,255,0.03);
+  background:var(--glass);
   border:1px solid var(--border);
   border-radius:10px;padding:1rem;
 }
@@ -195,10 +232,10 @@ nav{
   font-size:1.8rem;font-weight:900;
   line-height:1;margin-bottom:0.3rem;
 }
-.stat-val.purple{color:#A78BFA}
-.stat-val.cyan{color:#38BDF8}
-.stat-val.gold{color:#FCD34D}
-.stat-val.green{color:#34D399}
+.stat-val.purple{color:var(--accent-text)}
+.stat-val.cyan{color:var(--c-cyan)}
+.stat-val.gold{color:var(--c-gold)}
+.stat-val.green{color:var(--c-green)}
 .stat-lbl{font-size:0.75rem;color:var(--muted);line-height:1.4}
 
 .platforms{
@@ -232,7 +269,7 @@ nav{
 }
 .section-label{
   font-size:0.72rem;font-weight:800;letter-spacing:0.15em;
-  text-transform:uppercase;color:#A78BFA;
+  text-transform:uppercase;color:var(--accent-text);
   margin-bottom:0.8rem;
   display:flex;align-items:center;gap:0.5rem;
 }
@@ -333,7 +370,7 @@ a.svc-card:visited{color:var(--text)}
   font-weight:900;
   line-height:1;
   margin-bottom:0.6rem;
-  background:linear-gradient(135deg,#A78BFA,#38BDF8);
+  background:linear-gradient(135deg,var(--grad-a),var(--grad-b));
   -webkit-background-clip:text;-webkit-text-fill-color:transparent;
   background-clip:text;
 }
@@ -344,7 +381,7 @@ a.svc-card:visited{color:var(--text)}
   font-size:0.65rem;font-weight:800;
   padding:2px 7px;border-radius:4px;
   background:rgba(109,40,217,0.15);
-  color:#A78BFA;
+  color:var(--accent-text);
   border:1px solid rgba(109,40,217,0.25);
   letter-spacing:0.05em;
 }
@@ -373,7 +410,7 @@ a.svc-card:visited{color:var(--text)}
 .result-small-num{
   font-family:'Poppins',sans-serif;
   font-size:1.3rem;font-weight:800;
-  color:#A78BFA;line-height:1;
+  color:var(--accent-text);line-height:1;
   margin-bottom:0.2rem;
 }
 .result-small-lbl{font-size:0.75rem;color:var(--muted);line-height:1.4}
@@ -415,7 +452,7 @@ a.svc-card:visited{color:var(--text)}
 .contact-form{margin-top:2.5rem;display:flex;flex-direction:column;gap:1rem;text-align:right}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
 .form-input,.form-textarea,.form-select{
-  background:rgba(255,255,255,0.04);
+  background:var(--glass2);
   border:1px solid var(--border);
   border-radius:8px;
   padding:0.85rem 1rem;
@@ -540,6 +577,7 @@ footer{
     <li><a href="/blog">المدونة</a></li>
     <li><a href="/services" class="nav-cta">الباقات والأسعار</a></li>
   </ul>
+  <button class="theme-toggle" id="themeToggle" type="button" aria-label="تبديل الوضع الليلي والنهاري" title="الوضع الليلي / النهاري">🌙</button>
   <div class="nav-mobile">
     <a href="/services">الأسعار</a>
     <a href="#contact">تواصل</a>
@@ -726,12 +764,12 @@ footer{
         <div class="svc-name">إعداد المتاجر الإلكترونية</div>
         <div class="svc-desc">Zid · Salla · Shopify · Amazon · Noon — إعداد وإدارة كاملة</div>
       </a>
-      <a href="/services?tab=media" class="svc-card reveal visible" style="transition-delay:.35s;text-decoration:none;color:inherit;border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),rgba(17,24,39,1))">
+      <a href="/services?tab=media" class="svc-card reveal visible" style="transition-delay:.35s;text-decoration:none;color:inherit;border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--ink2))">
         <div class="svc-icon">📸</div>
         <div class="svc-name">تصوير المنتجات والإنتاج</div>
         <div class="svc-desc">تصوير احترافي + فيديو إعلاني + مونتاج — في السعودية حصراً 🇸🇦</div>
       </a>
-      <a href="/services?tab=media" class="svc-card reveal visible" style="transition-delay:.4s;text-decoration:none;color:inherit;border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),rgba(17,24,39,1))">
+      <a href="/services?tab=media" class="svc-card reveal visible" style="transition-delay:.4s;text-decoration:none;color:inherit;border-color:rgba(245,158,11,0.3);background:linear-gradient(135deg,rgba(245,158,11,0.04),var(--ink2))">
         <div class="svc-icon">🌟</div>
         <div class="svc-name">إدارة حملات المؤثرين</div>
         <div class="svc-desc">بحث واختيار وتفاوض وإدارة كاملة — Nano وMicro وMacro في السعودية 🇸🇦</div>
@@ -741,7 +779,7 @@ footer{
         <div class="svc-name">رَصد · لوحة الإعلانات الذكية <span style="background:linear-gradient(135deg,#7C3AED,#06B6D4);color:#fff;font-size:.65rem;padding:1px 8px;border-radius:10px">جديد</span></div>
         <div class="svc-desc">اعرف إعلاناتك بتكسّبك ولا بتخسّرك: <b>صافي الربح الحقيقي</b> لكل حملة ومشهور من طلبات متجرك على سلة وزد، و«اسأل رصد» بالعربي، وتنبيه فوري لو حملة بتصرف من غير مبيعات · جرّبه مجانًا 3 أيام</div>
       </a>
-      <a href="/services?tab=ai" class="svc-card reveal visible" style="transition-delay:.45s;text-decoration:none;color:inherit;border-color:rgba(56,189,248,0.3);background:linear-gradient(135deg,rgba(56,189,248,0.04),rgba(17,24,39,1))">
+      <a href="/services?tab=ai" class="svc-card reveal visible" style="transition-delay:.45s;text-decoration:none;color:inherit;border-color:rgba(56,189,248,0.3);background:linear-gradient(135deg,rgba(56,189,248,0.04),var(--ink2))">
         <div class="svc-icon">🤖</div>
         <div class="svc-name">AI والتقنية</div>
         <div class="svc-desc">خطة تسويقية AI في دقائق · سيرة ذاتية AI · أدوات ذكاء اصطناعي</div>
@@ -892,13 +930,7 @@ footer{
 // Navbar scroll effect
 window.addEventListener('scroll', function() {
   const nav = document.querySelector('nav');
-  if(window.scrollY > 50) {
-    nav.style.background = 'rgba(15,23,42,0.98)';
-    nav.style.boxShadow = '0 4px 20px rgba(0,0,0,0.3)';
-  } else {
-    nav.style.background = 'rgba(15,23,42,0.95)';
-    nav.style.boxShadow = 'none';
-  }
+  nav.classList.toggle('scrolled', window.scrollY > 50);
 });
 
 // Mobile menu toggle
@@ -1060,5 +1092,10 @@ if (typeof navigator !== 'undefined' && navigator.modelContext) {
 }
 </script>
 <script src="/chat-widget.js"></script>
+<script>
+(function(){var b=document.getElementById('themeToggle');if(!b)return;var r=document.documentElement;
+function sync(){b.textContent=r.getAttribute('data-theme')==='light'?'🌙':'☀️'}
+b.addEventListener('click',function(){var n=r.getAttribute('data-theme')==='light'?'dark':'light';r.setAttribute('data-theme',n);try{localStorage.setItem('theme',n)}catch(e){}sync()});sync()})();
+</script>
 </body>
 </html>
